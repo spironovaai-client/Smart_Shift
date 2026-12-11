@@ -1,0 +1,30 @@
+<section class="journey" id="moving-journey" aria-labelledby="journey-title">
+  <div class="shell block">
+    <div class="section-heading"><p class="eyebrow">How We Work</p><h2 id="journey-title">We Pack. We Move. We Settle.</h2><p class="section-description">A six-step moving process, from sharing your requirements to delivery.</p></div>
+    <div class="journey-layout" data-journey>
+      <div class="journey-map">
+        <svg viewBox="0 0 720 480" class="journey-illustration" aria-hidden="true">
+          <defs><pattern id="map-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="#254973" stroke-width=".6"/></pattern></defs>
+          <rect width="720" height="480" fill="url(#map-grid)"/>
+          <g fill="none" stroke="#264c77" stroke-width="2"><path d="M-5 163c74-53 130-51 188-25s91 11 141-17 90-57 160-32 82 22 150-10 109-20 129 4"/><path d="M-5 181c74-53 130-51 188-25s91 11 141-17 90-57 160-32 82 22 150-10 109-20 129 4"/><path d="M-5 199c74-53 130-51 188-25s91 11 141-17 90-57 160-32 82 22 150-10 109-20 129 4"/><path d="M-10 449c122-55 172-45 235-15 78 37 128 15 199-26 109-59 190-20 311-51"/><path d="M-10 466c122-55 172-45 235-15 78 37 128 15 199-26 109-59 190-20 311-51"/></g>
+          <g class="journey-scenery" fill="#102c54" stroke="#5c90c1" stroke-width="2">
+            <path d="M66 280v-54l47-37 47 37v54zM60 230l53-43 53 43M101 280v-30h24v30M78 234h14v13H78zm56 0h14v13h-14z"/>
+            <path d="M583 172V104l50-37 50 37v68zM577 108l56-43 56 43M622 172v-32h23v32zm-25-55h18v15h-18zm54 0h18v15h-18z"/>
+            <path d="M473 226v-51h27v51m8 0v-70h29v70m8 0v-40h25v40M480 187h12m-12 12h12m23-30h15m-15 13h15m-15 13h15m22 3h12"/>
+          </g>
+          <g fill="#b47a47" stroke="#ffc58e" stroke-width="1.5" class="journey-boxes"><path d="M187 316h37v32h-37zm9-23h32v23h-32zm49 28h28v27h-28z"/><path d="M211 293v11m-6 12v12m53-7v11" fill="none"/></g>
+          <path class="route-shadow" d="M111 301C111 353 176 379 245 370S334 296 365 272s71 20 125 13 105-31 120-91" fill="none" stroke="#132741" stroke-width="16" stroke-linecap="round"/>
+          <path class="route-base" d="M111 301C111 353 176 379 245 370S334 296 365 272s71 20 125 13 105-31 120-91" fill="none" stroke="#ff7a18" stroke-opacity=".45" stroke-width="3" stroke-dasharray="6 8"/>
+          <path class="route-path" d="M111 301C111 353 176 379 245 370S334 296 365 272s71 20 125 13 105-31 120-91" fill="none" stroke="#ff9b50" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#ff7a18" stroke="#ffe2c7" stroke-width="2"><circle cx="111" cy="301" r="7"/><circle cx="610" cy="194" r="7"/></g>
+          <g class="journey-truck" transform="translate(110 301)"><image x="-44" y="-47" width="88" height="44" href="/static/svg/truck.svg"/></g>
+        </svg>
+        <div class="journey-map-label"><span>Moving journey</span><span data-stage-label aria-hidden="true">{{ chapters[0][0] }}</span></div>
+        <div class="journey-progress" aria-hidden="true"><span></span></div>
+      </div>
+      <ol class="chapters">
+        {% for title, description, symbol in chapters %}<li class="chapter" data-stage="{{ title }}"><span class="chapter-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span class="chapter-icon">{{ icon(symbol, 24) }}</span><div><h3>{{ title }}</h3><p>{{ description }}</p>{% if loop.last %}<a href="/get-quote" class="text-link">Start My Moving Journey {{ icon('arrow', 18) }}</a>{% endif %}</div></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

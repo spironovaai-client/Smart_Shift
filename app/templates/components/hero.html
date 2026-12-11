@@ -1,0 +1,38 @@
+<dialog class="intro" aria-label="SmartShift introduction">
+  <div class="intro-road" aria-hidden="true"><img src="/static/svg/truck.svg" alt="" width="72" height="36"></div>
+  <img class="intro-logo" src="/static/images/logos/smartshift-320.webp" alt="SmartShift Packers and Movers" width="240" height="180">
+  <p class="intro-tagline">{{ company.tagline }}</p>
+  <button type="button" class="intro-skip">Skip intro {{ icon('arrow', 16) }}</button>
+</dialog>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <picture>
+      <source type="image/avif" media="(max-width: 750px)" srcset="/static/images/hero/van-wrap-640.avif 640w, /static/images/hero/van-wrap-768.avif 768w" sizes="100vw">
+      <source type="image/avif" srcset="/static/images/hero/van-wrap-640.avif 640w, /static/images/hero/van-wrap-1024.avif 1024w, /static/images/hero/van-wrap-1536.avif 1536w" sizes="74vw">
+      <img class="hero-photo" src="/static/images/hero/van-wrap-1024.webp"
+      srcset="/static/images/hero/van-wrap-640.webp 640w, /static/images/hero/van-wrap-1024.webp 1024w, /static/images/hero/van-wrap-1536.webp 1536w"
+      sizes="(max-width: 750px) 100vw, 74vw" width="1536" height="1024" fetchpriority="high"
+      alt="Illustration of a white moving van with a blue-and-orange SmartShift wrap outside a home at dusk">
+    </picture>
+  </div>
+  <div class="hero-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="shell hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR TRUSTED MOVING PARTNER</p>
+      <h1 id="hero-title">
+        <span><b>We Don't Just Move Things.</b></span>
+        <span><b>We Relocate Your Life with Care.</b></span>
+      </h1>
+      <p class="hero-description">From a few boxes to a full household, we make relocation simpler. Move your home, office or vehicle with SmartShift. Availability depends on your route and service.</p>
+      <p class="hero-promise">We Pack. We Move. We Settle.</p>
+      <div class="actions hero-actions">
+        {{ button('Get Free Quote', '/get-quote') }}{{ button('Call Now', 'tel:' ~ company.phone, 'glass', 'phone') }}{{ button('Chat on WhatsApp', wa(), 'glass', 'whatsapp') }}{{ button('Explore Our Services', '/services', 'glass') }}
+      </div>
+      <p class="hero-location">{{ icon('pin', 17) }} {{ company.coverage|join(' · ') }}</p>
+    </div>
+    <div class="hero-utilities">
+      <a class="hero-scroll" href="#quick-quote" aria-label="Scroll to the moving quote">{{ icon('chevron', 19) }}</a>
+      <span class="hero-caption">Illustrative moving scene</span>
+    </div>
+  </div>
+</section>

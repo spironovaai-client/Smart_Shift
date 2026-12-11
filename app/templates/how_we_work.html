@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'How We Work' %}{% set page_heading = 'Old Home. New Destination. Better Beginnings.' %}{% set page_intro = 'A moving process designed around your requirements and schedule.' %}{% set page_photo = '/static/images/gallery/transport.webp' %}{% include 'components/page_head.html' %}
+{% include 'components/moving_journey.html' %}
+<section class="shell block section-split">{{ heading('Prepare for moving day', 'Give Yourself a Head Start.', 'Use the moving checklist to plan what to do before, during and after the move.') }}{{ button('Open the Checklist', '/moving-checklist', 'outline', 'checklist') }}</section>
+{% include 'components/closing.html' %}
+{% endblock %}

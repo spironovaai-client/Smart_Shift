@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'Moving Checklist' %}{% set page_heading = 'A Smarter Move Starts With Better Planning.' %}{% set page_intro = 'Tick off each task as you go. Your progress stays on this device.' %}{% include 'components/page_head.html' %}
+<section class="shell block checklist-wrap" data-checklist aria-label="Moving checklist">
+  {% set task_count = checklist|sum(attribute=1, start=[])|length %}
+  <div class="section-split checklist-tools"><div><h2>Your moving checklist</h2><div class="checklist-progress"><progress value="0" max="{{ task_count }}" aria-label="Checklist progress"></progress><span data-check-count role="status">0 of {{ task_count }} complete</span></div></div>
+  <button class="button button--outline" type="button" data-print>{{ icon('print', 20) }} Print Checklist</button></div>
+  <div class="checklist-grid">
+    {% for group, tasks in checklist %}
+    <fieldset class="panel"><legend>{{ group }}</legend>{% for task_id, task in tasks %}<label class="task"><input type="checkbox" data-task="{{ task_id }}"><span>{{ task }}</span></label>{% endfor %}</fieldset>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

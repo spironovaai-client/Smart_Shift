@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>{{ brand('brand--footer') }}<p>Your moving partner for household, commercial, industrial and vehicle relocation. Based in Vellore, connecting customers across Tamil Nadu and India.</p><p class="footer-tagline">{{ company.tagline }}</p></div>
+    <div><h2>Quick Links</h2>{% for label, url in nav %}<a href="{{ url }}">{{ label }}</a>{% endfor %}<a href="/gallery">Gallery</a><a href="/moving-checklist">Moving Checklist</a></div>
+    <div><h2>Our Services</h2>{% for item in services %}<a href="/services/{{ item.slug }}">{{ item.title }}</a>{% endfor %}</div>
+    <div><h2>Contact Us</h2><address>{{ company.address }}</address><a href="tel:{{ company.phone }}">{{ company.phone_display }}</a><a href="{{ wa() }}">WhatsApp</a><a href="{{ maps_directions }}">Get Directions {{ icon('external', 14) }}</a>{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% endif %}{% if company.business_hours %}<p>{{ company.business_hours }}</p>{% endif %}</div>
+  </div>
+  <div class="shell footer-bottom d-flex"><span>© {{ year }} {{ company.name }}. All Rights Reserved.</span><div><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms and Conditions</a></div><span>{% if developer_link %}<a href="{{ developer_link }}">{{ company.developer_credit }}</a>{% else %}{{ company.developer_credit }}{% endif %}</span></div>
+</footer>

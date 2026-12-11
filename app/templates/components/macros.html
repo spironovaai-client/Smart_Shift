@@ -1,0 +1,43 @@
+{% macro icon(name, size=22) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false"><use href="/static/svg/icons.svg#{{ name }}"></use></svg>
+{%- endmacro %}
+{% macro button(label, url, variant='primary', symbol='arrow') -%}
+<a class="button button--{{ variant }}" href="{{ url }}"{% if url.startswith('https://wa.me/') %} rel="noreferrer"{% endif %}>{{ label }}{{ icon(symbol, 19) }}</a>
+{%- endmacro %}
+{% macro brand(kind='') -%}
+<a class="brand {{ kind }}" href="/" aria-label="SmartShift Packers and Movers home">
+  <img src="/static/images/logos/smartshift-original.png" srcset="/static/images/logos/smartshift-180.webp 180w, /static/images/logos/smartshift-320.webp 320w" sizes="134px" alt="SmartShift Packers and Movers · Safe Moving | Reliable Service" width="1448" height="1086">
+</a>
+{%- endmacro %}
+{% macro heading(kicker, title, description='') -%}
+<header class="section-heading"><p class="eyebrow">{{ kicker }}</p><h2>{{ title }}</h2>{% if description %}<p class="section-description">{{ description }}</p>{% endif %}</header>
+{%- endmacro %}
+{% macro crumbs(label, parent='') -%}
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{% if parent %}<a href="/services">{{ parent }}</a><span aria-hidden="true">/</span>{% endif %}<span aria-current="page">{{ label }}</span></nav>
+{%- endmacro %}
+{% macro field_error(name, errors, prefix='') -%}
+{% if errors.get(name) %}<small class="field-error" id="{{ prefix }}{{ name }}-error">{{ errors[name] }}</small>{% endif %}
+{%- endmacro %}
+{% macro input_field(label, name, values, errors, type='text', required=true, max=180, placeholder='', autocomplete='', min='', prefix='', disabled=false, min_length=2) -%}
+<label class="field" for="{{ prefix }}{{ name }}">
+<span>{{ label }}</span>
+<input id="{{ prefix }}{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ values.get(name, '') }}" {% if type not in ['date', 'number'] %}maxlength="{{ max }}"{% endif %} {% if required and type == 'text' %}minlength="{{ min_length }}"{% endif %} {% if disabled %}disabled{% endif %} {% if type == 'tel' %}inputmode="tel"{% endif %} {% if required %}required{% endif %} {% if placeholder %}placeholder="{{ placeholder }}"{% endif %} {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %} {% if min %}min="{{ min }}"{% endif %} {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ prefix }}{{ name }}-error"{% endif %}>
+{{ field_error(name, errors, prefix) }}
+</label>
+{%- endmacro %}
+{% macro select_field(label, name, options, values, errors, required=true, prefix='', disabled=false) -%}
+<label class="field" for="{{ prefix }}{{ name }}"><span>{{ label }}</span>
+<select id="{{ prefix }}{{ name }}" name="{{ name }}" {% if disabled %}disabled{% endif %} {% if required %}required{% endif %} {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ prefix }}{{ name }}-error"{% endif %}>
+<option value="">Select an option</option>{% for option in options %}<option {% if values.get(name) == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+</select>{{ field_error(name, errors, prefix) }}</label>
+{%- endmacro %}
+
+{% macro moving_date_field(values, errors, today, prefix='') -%}
+<div class="moving-date-field" data-moving-date>
+  {{ input_field('Preferred Moving Date', 'moving_date', values, errors, type='date', required=false, min=today, prefix=prefix) }}
+  <label class="flexible-date" for="{{ prefix }}flexible_date">
+    <input type="checkbox" id="{{ prefix }}flexible_date" name="flexible_date" value="true" {% if values.get('flexible_date') in [true, 'true', 'on', '1'] %}checked{% endif %}> Flexible
+  </label>
+  {{ field_error('flexible_date', errors, prefix) }}
+</div>
+{%- endmacro %}

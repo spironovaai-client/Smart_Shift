@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block preload %}
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 750px)" imagesrcset="/static/images/hero/van-wrap-640.avif 640w, /static/images/hero/van-wrap-768.avif 768w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 751px)" imagesrcset="/static/images/hero/van-wrap-640.avif 640w, /static/images/hero/van-wrap-1024.avif 1024w, /static/images/hero/van-wrap-1536.avif 1536w" imagesizes="74vw">
+{% endblock %}
+{% block page_scripts %}
+{% if request.method == 'GET' %}<script type="module" src="{{ static_asset_url('js/intro.js') }}"></script>{% endif %}
+{% endblock %}
+{% block content %}
+{% include 'components/hero.html' %}
+{% include 'components/quick_quote.html' %}
+{% if static_site %}
+<section id="quick-quote-wizard" class="shell quick-quote-wizard" aria-label="Moving enquiry" hidden>
+  {% include 'components/quote_form.html' %}
+</section>
+{% endif %}
+<section class="shell block home-services" aria-labelledby="home-services-title">
+  <div class="section-split"><header class="section-heading"><p class="eyebrow">Our Services</p><h2 id="home-services-title">From a Few Boxes to a Full Home, We Move It All!</h2><p class="section-description">Discover packing, moving and transportation for households and businesses.</p></header>{{ button('Explore Our Services', '/services', 'outline') }}</div>
+  <div class="service-grid">{% for item in service_topics[:3] %}{% include 'components/service_card.html' %}{% endfor %}</div>
+</section>
+{% include 'components/moving_journey.html' %}
+<section class="shell block editorial">
+  <figure data-reveal><img src="/static/images/gallery/delivery.webp" alt="Illustrative scene of boxes in a bright new home" width="508" height="508" loading="lazy"></figure>
+  <div>{{ heading('Moving Smarter. Living Better.', 'More Than a Move. A New Beginning.') }}<p>Based in Vellore, SmartShift helps individuals, families and businesses plan their relocation. From a small parcel to a commercial move, tell us what matters to you and we’ll discuss the right packing and transportation for your requirements.</p>
+  <div class="actions">{{ button('About SmartShift', '/about', 'outline') }}{{ button('Moving Checklist', '/moving-checklist', 'text', 'checklist') }}</div></div>
+</section>
+{% include 'components/why_choose.html' %}
+<section class="area-teaser"><div class="shell block section-split">{{ heading('Service Areas', 'Moving Locally. Connecting Across India.', 'From Vellore and Katpadi to routes across Tamil Nadu and India. Share your pickup and destination so we can confirm availability.') }}{{ button('Check Service Availability', '/service-areas', 'outline', 'pin') }}</div></section>
+{% if recent_moves %}{% set project = recent_moves[0] %}
+<section class="shell block section-split recent-preview">
+  {{ heading('Recent Moves', project.title, project.pickup ~ ' to ' ~ project.destination ~ ' · ' ~ project.service) }}
+  {{ button('See Recent Moves', '/recent-moves', 'outline') }}
+</section>
+{% endif %}
+{% include 'components/testimonials.html' %}
+<section class="shell block faq-layout">{{ heading('FAQs', 'Everything You Need to Know About Your Move.') }}<div>{% set questions = faqs[:4] %}{% include 'components/faq_section.html' %}<a class="text-link" href="/faq">Read all FAQs {{ icon('arrow', 18) }}</a></div></section>
+{% include 'components/closing.html' %}
+{% endblock %}

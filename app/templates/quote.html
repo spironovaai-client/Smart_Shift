@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'Get Quote' %}{% set page_heading = 'Your Next Move Starts Here.' %}{% set page_intro = 'Tell us about your moving requirements and share them through WhatsApp for a quotation.' %}{% include 'components/page_head.html' %}
+<section class="shell block form-layout">
+  <div>{% include 'components/quote_form.html' %}</div>
+  <aside class="panel form-side"><span class="quick-icon">{{ icon('phone', 23) }}</span><h2>Prefer a Conversation?</h2><p>Call our Vellore office at {{ company.phone_display }} to talk through the details of your move.</p>{{ button('Call Our Team', 'tel:' ~ company.phone, 'outline', 'phone') }}<img src="/static/images/gallery/packing.webp" alt="Illustrative photograph of moving cartons and packing materials" width="508" height="508" loading="lazy"></aside>
+</section>
+{% endblock %}

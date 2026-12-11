@@ -1,0 +1,73 @@
+{
+  "name": "SmartShift Packers and Movers",
+  "tagline": "Safe Moving. Reliable Service.",
+  "phone_display": "+91 93457 65925",
+  "phone": "+919345765925",
+  "whatsapp": "919345765925",
+  "address": "Door No: 100/K, RCC Shop Building, Arni Road, Cinna Sankaranpalayam, Sankaranpalayam, Vellore, Tamil Nadu – 632001, India.",
+  "street": "Door No: 100/K, RCC Shop Building, Arni Road, Cinna Sankaranpalayam, Sankaranpalayam",
+  "city": "Vellore",
+  "region": "Tamil Nadu",
+  "postal_code": "632001",
+  "country": "IN",
+  "email": "",
+  "business_hours": "",
+  "map_embed_path": "",
+  "developer_credit": "Designed & Developed by Spironova AI LLP",
+  "developer_url": "",
+  "positioning_approved": true,
+  "positioning": [
+    [
+      "Professional & Experienced Team",
+      "Our moving team focuses on professional packing, handling and transportation.",
+      "briefcase"
+    ],
+    [
+      "High-Quality Packing Materials",
+      "We choose packing materials suitable for furniture, appliances, electronics and other belongings.",
+      "box"
+    ],
+    [
+      "Safe & Secure Packing",
+      "Protective packing helps reduce the risk of damage during handling and transportation.",
+      "layers"
+    ],
+    [
+      "Careful Loading & Handling",
+      "We organise packed items for loading and handle them with care throughout the move.",
+      "truck"
+    ],
+    [
+      "Care for Valuable Items",
+      "Tell us about fragile or valuable items that need special attention before moving day.",
+      "home"
+    ],
+    [
+      "Reliable Transportation",
+      "We help plan transport around your belongings, destination and moving requirements.",
+      "pin"
+    ],
+    [
+      "Timely Delivery",
+      "We coordinate transport around the agreed moving schedule and discuss your expected delivery timeline.",
+      "calendar"
+    ],
+    [
+      "Affordable & Transparent Pricing",
+      "Get a quotation based on distance, load size and the services you need.",
+      "checklist"
+    ],
+    [
+      "Pan India Service",
+      "We help plan local moves in Vellore and long-distance moves across India, subject to route availability.",
+      "arrow"
+    ]
+  ],
+  "testimonials": [],
+  "coverage": [
+    "Vellore",
+    "Katpadi",
+    "Across Tamil Nadu",
+    "All Over India"
+  ]
+}

@@ -1,0 +1,7 @@
+{% set quote_review = path in ['/get-quote', '/'] %}
+<section class="panel review-panel" aria-labelledby="review-heading">
+  <p class="eyebrow">{{ 'Step 4 of 4' if quote_review else 'Contact enquiry' }}</p><h2 id="review-heading" tabindex="-1">Review Your Requirements</h2>
+  <dl>{% for label, value in review_rows %}<div><dt>{{ label }}</dt><dd>{{ value or 'Not specified' }}</dd></div>{% endfor %}</dl>
+  <p>Opening WhatsApp passes these details into a draft message. You choose when to send it.</p>
+  <div class="actions">{{ button('Open WhatsApp' if quote_review else 'Send Enquiry on WhatsApp', enquiry_link, 'primary', 'whatsapp') }}{{ button('Call Our Team', 'tel:' ~ company.phone, 'outline', 'phone') }}</div>
+</section>

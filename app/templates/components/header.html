@@ -1,0 +1,46 @@
+{% macro services_menu(label, resources=false) %}
+<div class="service-nav"{% if path == '/services' or path.startswith('/services/') %} data-current{% endif %}>
+  <details>
+    <summary><span>{{ label }}</span>{{ icon('chevron', 15) }}</summary>
+    <div class="nav-flyout">
+      <a href="/services"{% if path == '/services' %} aria-current="page"{% endif %}>All moving services</a>
+      {% for item in services %}
+      {% set url = '/services/' ~ item.slug %}
+      <a href="{{ url }}"{% if path == url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      {% if resources %}<a href="/moving-checklist">Moving checklist</a><a href="/gallery">Gallery</a>{% endif %}
+    </div>
+  </details>
+</div>
+{% endmacro %}
+<header class="site-header" id="site-header">
+  <div class="utility"><div class="shell utility-inner">
+    <a href="/service-areas">{{ icon('pin', 15) }} Vellore, Tamil Nadu</a>
+    <a href="tel:{{ company.phone }}">{{ icon('phone', 14) }} {{ company.phone_display }}</a>
+  </div></div>
+  <div class="header-main"><div class="shell header-inner">
+    {{ brand() }}
+    <nav class="site-nav" aria-label="Main navigation">
+      {% for label, url in nav %}
+      {% set current = path == url or (url != '/' and path.startswith(url + '/')) %}
+      {% if url == '/services' %}
+      {{ services_menu(label, resources=true) }}
+      {% else %}<a href="{{ url }}" {% if current %}aria-current="page"{% endif %}>{{ label }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+    <div class="header-quote">{{ button('Get Free Quote', '/get-quote', 'primary', 'external') }}</div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">{{ icon('menu', 25) }}</button>
+  </div></div>
+  <div class="scroll-meter" aria-hidden="true"></div>
+</header>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="mobile-menu-title">
+  <div class="menu-heading"><h2 id="mobile-menu-title">Explore SmartShift</h2><button type="button" class="menu-close" aria-label="Close navigation menu">{{ icon('close') }}</button></div>
+  <nav aria-label="Mobile navigation">
+  {% for label, url in nav %}
+    {% if url == '/services' %}{{ services_menu(label) }}
+    {% else %}<a href="{{ url }}" {% if path == url %}aria-current="page"{% endif %}>{{ label }}{{ icon('external', 18) }}</a>{% endif %}
+  {% endfor %}
+  <a href="/moving-checklist">Moving Checklist{{ icon('external', 18) }}</a><a href="/gallery">Gallery{{ icon('external', 18) }}</a>
+  </nav>
+  {{ button('Get Free Quote', '/get-quote') }}
+</dialog>

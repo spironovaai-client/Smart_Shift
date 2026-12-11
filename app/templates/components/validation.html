@@ -1,0 +1,1 @@
+{% if errors %}<div class="form-alert" role="alert"><strong>Check the highlighted fields.</strong><ul>{% for field, error in errors.items() %}<li><a href="#{{ field }}">{{ field|replace('_', ' ')|capitalize }}. {{ error }}</a></li>{% endfor %}</ul></div>{% endif %}

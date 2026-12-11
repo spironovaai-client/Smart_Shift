@@ -1,0 +1,10 @@
+{% if company.positioning_approved %}
+<section class="shell block why-section">
+  {{ heading('Why Choose SmartShift?', 'Your Belongings Deserve the Right Care.', 'We help organise your move from pickup to delivery, with packing and transportation planned around what you’re moving.') }}
+  <ul class="why-grid">
+    {% for label, detail, symbol in company.positioning %}
+    <li><span class="quick-icon">{{ icon(symbol, 21) }}</span><div><h3>{{ label }}</h3><p>{{ detail }}</p></div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

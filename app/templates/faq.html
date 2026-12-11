@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'FAQs' %}{% set page_heading = 'Everything You Need to Know About Your Move.' %}{% set page_intro = 'Answers to the questions that come up while planning a move.' %}{% include 'components/page_head.html' %}
+<section class="shell block faq-layout">{{ heading('Plan your move', 'Frequently Asked Questions') }}<div>{% set questions = faqs %}{% include 'components/faq_section.html' %}<div class="actions">{{ button('Ask on WhatsApp', wa('Hello SmartShift Packers and Movers, I have a question about planning a move.'), 'outline', 'whatsapp') }}{{ button('Call SmartShift', 'tel:' ~ company.phone, 'text', 'phone') }}</div></div></section>
+{% endblock %}

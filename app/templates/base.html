@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061a40">
+  <title>{{ title }}</title>
+  {% include 'components/seo.html' %}
+  <link rel="icon" type="image/svg+xml" href="/static/svg/favicon.svg">
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {% block preload %}{% endblock %}
+  {% for stylesheet in stylesheet_urls() %}
+  <link rel="stylesheet" href="{{ stylesheet }}">
+  {% endfor %}
+  <script defer src="/static/vendor/bootstrap.bundle.min.js"></script>
+  {% block page_scripts %}{% endblock %}
+  <script type="module" src="{{ static_asset_url('js/main.js') }}"></script>
+  <script type="module" src="{{ static_asset_url('js/quote-wizard.js') }}"></script>
+  {% if static_site and path in ['/', '/get-quote', '/contact'] %}
+  <script type="module" src="{{ static_asset_url('js/static-enquiries.js') }}"></script>
+  {% endif %}
+</head>
+<body>
+{% from 'components/macros.html' import icon, button, brand, heading, crumbs with context %}
+<a class="skip-link" href="#main">Skip to content</a>
+{% include 'components/header.html' %}
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+{% if static_site and path in ['/', '/get-quote', '/contact'] %}
+<template id="static-enquiry-review" data-business="{{ company.name }}" data-whatsapp="{{ company.whatsapp }}">
+  {% set review_rows = [] %}
+  {% set enquiry_link = wa() %}
+  {% include 'components/enquiry_review.html' %}
+</template>
+{% endif %}
+{% include 'components/footer.html' %}
+{% include 'components/whatsapp_button.html' %}
+{% include 'components/mobile_action_bar.html' %}
+<button type="button" class="back-top" aria-label="Back to top" hidden>{{ icon('up', 20) }}</button>
+</body>
+</html>

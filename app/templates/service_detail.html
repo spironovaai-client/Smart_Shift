@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = service.title %}{% set parent_label = 'Services' %}{% set page_heading = service.title %}{% set page_intro = service.tagline %}{% set page_photo = '/static/images/gallery/' ~ service.image ~ '.webp' %}{% include 'components/page_head.html' %}
+<section class="shell block detail-layout">
+  <div>
+    <h2>What’s Included</h2><p>{{ service.description }}</p>
+    <ul class="service-includes">{% for item in service.includes %}<li>{{ icon('check', 18) }}{{ item }}</li>{% endfor %}</ul>
+    {% if service.benefits %}
+    <h3>Benefits of Part Load Transfers</h3><ul class="detail-steps">{% for benefit in service.benefits %}<li>{{ benefit }}</li>{% endfor %}</ul>
+    {% endif %}
+    <h3>What to share for a quotation</h3><p>{{ service.requirements }}.</p>
+    <h3>How it works</h3>
+    <ol class="detail-steps"><li>Send your requirements, preferred date and route.</li><li>Discuss access, items and preparation with SmartShift.</li><li>Request a quotation based on your requirements and availability.</li></ol>
+    <h3>Preparation checklist</h3><ul class="detail-steps">{% for task in service.checklist %}<li>{{ task }}</li>{% endfor %}</ul>
+    <h3>Frequently asked questions</h3>{% set questions = [service.faq] %}{% include 'components/faq_section.html' %}
+  </div>
+  <aside class="panel detail-side"><h2>Discuss Your Move</h2><p>Check availability for your pickup, delivery and preferred date.</p>{{ button(service.cta, '/get-quote?type=' ~ service.slug) }}{{ button('Chat on WhatsApp', wa('Hello SmartShift Packers and Movers, I would like to enquire about ' ~ service.title|lower ~ '.'), 'outline', 'whatsapp') }}{{ button('Call SmartShift', 'tel:' ~ company.phone, 'text', 'phone') }}</aside>
+</section>
+{% if related %}<section class="shell block">{{ heading('More moving options', 'Related Services') }}<div class="service-grid">{% for item in related %}{% include 'components/service_card.html' %}{% endfor %}</div></section>{% endif %}
+{% include 'components/closing.html' %}
+{% endblock %}

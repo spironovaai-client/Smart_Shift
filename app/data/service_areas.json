@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Vellore",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Katpadi",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "VIT",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "CMC",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Gandhi Nagar",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Saidapet",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Sathuvachari",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Bagayam",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Sankaranpalayam",
+    "group": "nearby",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Arcot",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Ranipet",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Ambur",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Vaniyambadi",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Tirupattur",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Chittoor",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Tiruvannamalai",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  },
+  {
+    "name": "Arni",
+    "group": "regional",
+    "enabled": true,
+    "confirmed": true
+  }
+]

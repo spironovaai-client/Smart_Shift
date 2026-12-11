@@ -1,0 +1,9 @@
+{% set group = faq_group|default('faqs') %}
+<div class="accordion faq-accordion" id="{{ group }}">
+{% for entry in questions %}
+  <div class="accordion-item">
+    <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ group }}-{{ loop.index }}" aria-expanded="false" aria-controls="{{ group }}-{{ loop.index }}">{{ entry.question }}</button></h3>
+    <div class="accordion-collapse collapse" id="{{ group }}-{{ loop.index }}"><div class="accordion-body">{{ entry.answer }}</div></div>
+  </div>
+{% endfor %}
+</div>

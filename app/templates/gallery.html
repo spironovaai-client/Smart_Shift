@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'Gallery' %}{% set page_heading = 'See the Care Behind Every Move.' %}{% set page_intro = 'Explore the stages of a move through SmartShift-branded illustrations of packing, loading and transport.' %}{% include 'components/page_head.html' %}
+<section class="shell block gallery-grid" aria-label="Moving image gallery">
+{% for name, label, alt in gallery %}
+<figure data-reveal><a class="gallery-item" href="/static/images/gallery/{{ name }}.webp" data-gallery-index="{{ loop.index0 }}" aria-label="View {{ label|lower }} image"><img src="/static/images/gallery/{{ name }}.webp" alt="{{ alt }}" width="508" height="508" loading="lazy">{{ icon('external', 21) }}</a><figcaption>{{ label }}</figcaption></figure>
+{% endfor %}
+</section>
+<section class="area-teaser"><div class="shell block section-split">{{ heading('Completed Relocations', 'Recent Moves', 'Read about SmartShift’s reported household relocation from Vellore to Tenkasi.') }}{{ button('See Recent Moves', '/recent-moves', 'outline') }}</div></section>
+<dialog class="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-top"><h2 id="lightbox-title">Moving gallery</h2><button type="button" data-close aria-label="Close image viewer">{{ icon('close') }}</button></div><figure><img width="508" height="508" alt=""><figcaption aria-live="polite"></figcaption></figure><div class="lightbox-buttons"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button></div></dialog>
+{% endblock %}

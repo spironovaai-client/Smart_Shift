@@ -1,0 +1,16 @@
+{% from 'components/macros.html' import input_field, select_field, moving_date_field %}
+{% set q = quick_values|default({}) %}
+{% set e = quick_errors|default({}) %}
+<section class="quick-wrap shell" id="quick-quote" aria-labelledby="quick-title">
+  <div class="quick-quote">
+    <div class="quick-heading"><span class="quick-icon">{{ icon('pin', 23) }}</span><div><h2 id="quick-title" tabindex="-1">Where Are You Moving?</h2><p>Start with the basics and build your moving enquiry.</p></div></div>
+    {% if e %}<p class="form-alert" role="alert">Please check the highlighted fields.</p>{% endif %}
+    <form action="/get-quote/prefill" method="post" class="quick-form">
+    {{ input_field('Moving From', 'pickup', q, e, placeholder='Pickup locality', prefix='quick-') }}
+    {{ input_field('Moving To', 'destination', q, e, placeholder='Destination locality', prefix='quick-') }}
+    {{ moving_date_field(q, e, today, prefix='quick-') }}
+    {{ select_field('Select Service', 'moving_type', moving_types, q, e, prefix='quick-') }}
+    <button type="submit" class="button button--primary">Get My Free Quote{{ icon('arrow', 18) }}</button>
+    </form>
+  </div>
+</section>

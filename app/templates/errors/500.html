@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="error-page shell block"><p class="eyebrow">Service error · 500</p><h1>Something Went Wrong.</h1><p>Try again or contact SmartShift by phone.</p><div class="actions">{{ button('Return Home', '/') }}{{ button('Call SmartShift', 'tel:' ~ company.phone, 'outline', 'phone') }}</div></section>
+{% endblock %}

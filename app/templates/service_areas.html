@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'Service Areas' %}{% set page_heading = 'Moving Locally. Connecting Across India.' %}{% set page_intro = 'From our Vellore office, we take relocation enquiries for Katpadi, nearby locations, Tamil Nadu and across India.' %}{% include 'components/page_head.html' %}
+<section class="shell block editorial">
+  <figure class="map-panel" aria-label="Illustrative map showing Vellore as the SmartShift base">
+    <svg viewBox="0 0 540 370" role="img" aria-label="Stylised map centred on Vellore">
+      <rect width="540" height="370" fill="#e8f0fb"/>
+      <path d="M-20 130C65 85 70 235 165 190S294 103 361 146s142 33 204-50M-20 147C65 102 70 252 165 207s129-87 196-44 142 33 204-50" fill="none" stroke="#bad0ed" stroke-width="5"/>
+      <path d="m-15 56 153 86 137 44 102 108 171 30M110 389l56-111 109-92 43-56L368-5M-10 305l120-13 56-14 149-7 218-115M43-10l95 152 28 136 32 103" fill="none" stroke="#fff" stroke-width="11"/>
+      <path d="M166 278 275 186l43-56" fill="none" stroke="#f26522" stroke-width="4" stroke-dasharray="8 8"/>
+      <circle class="map-pulse" cx="275" cy="186" r="43" fill="#f26522" opacity=".15"/><circle cx="275" cy="186" r="16" fill="#f26522" stroke="white" stroke-width="4"/>
+      <rect x="220" y="213" width="110" height="37" rx="18" fill="#061a40"/><text x="275" y="237" text-anchor="middle" fill="#fff" font-size="17" font-family="sans-serif">Vellore</text>
+    </svg>
+  </figure>
+  <div>{{ heading('Our office', 'Vellore, Tamil Nadu.') }}<address>{{ company.address }}</address>
+  <p>Contact our team to confirm availability for your specific pickup and delivery locations.</p>
+  <div class="actions">{{ button('Check Service Availability', wa('Hello SmartShift Packers and Movers, can you check availability for my move? My pickup is ___ and my destination is ___.'), 'primary', 'whatsapp') }}{{ button('Get Directions', maps_directions, 'outline', 'external') }}</div></div>
+</section>
+<section class="area-teaser"><div class="shell block coverage-grid" aria-label="Moving coverage areas">
+  {% for key, label in [('nearby', 'Vellore & Nearby Locations'), ('regional', 'Regional Service Areas')] %}
+  {% set group = areas|selectattr('group', 'equalto', key)|list %}
+  {% if group %}
+  <section class="panel"><h2>{{ label }}</h2><ul class="area-list">
+  {% for area in group %}<li><a href="{{ wa('Hello SmartShift Packers and Movers, can you confirm availability for a move involving ' ~ area.name ~ '?') }}">{{ area.name }} {{ icon('whatsapp', 17) }}</a></li>{% endfor %}
+  </ul></section>
+  {% endif %}
+  {% endfor %}
+  <section class="panel"><h2>Across Tamil Nadu</h2><p>Moving to another city in Tamil Nadu? Ask us about home, office, commercial or vehicle transportation for your route.</p><a class="text-link" href="{{ wa('Hello SmartShift Packers and Movers, I would like to check availability for a move within Tamil Nadu.') }}">Ask About Tamil Nadu Routes {{ icon('arrow', 18) }}</a></section>
+  <section class="panel"><h2>Across India</h2><p>Check routes for a full relocation, a vehicle, a parcel or a part load across India.</p><a class="text-link" href="/services/pan-india-relocation">Explore Pan India Relocation {{ icon('arrow', 18) }}</a></section>
+</div></section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'Privacy Policy' %}{% set page_heading = 'Privacy Policy.' %}{% include 'components/page_head.html' %}
+<article class="shell block prose">
+  {% if not legal_approved %}<p class="draft-note">Draft pending SmartShift’s review.</p>{% endif %}
+  <h2>Enquiry details</h2><p>{% if static_site %}The quote and contact forms prepare the enquiry in your browser. The website does not send your form answers to its host or save an enquiry.{% else %}The quote and contact forms process the details you submit so you can review them and open a WhatsApp draft. This website does not keep a database of enquiries. The review page is served with caching disabled.{% endif %}</p>
+  <h2>WhatsApp and Google Maps</h2><p>When you open the WhatsApp enquiry link, your details are passed to WhatsApp to populate a draft. You choose whether to send the message. WhatsApp processes information according to its <a href="https://www.whatsapp.com/legal/privacy-policy">privacy policy</a>. Google Maps links open Google’s service, which is subject to <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
+  <h2>Browser storage</h2><p>The checklist saves ticked tasks on the device. The website does not place your name, phone number or moving addresses in this storage.</p>
+  <h2>Questions</h2><p>For questions about your enquiry details, contact {{ company.name }} at <a href="tel:{{ company.phone }}">{{ company.phone_display }}</a> or write to {{ company.address }}</p>
+</article>
+{% endblock %}

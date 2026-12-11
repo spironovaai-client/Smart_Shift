@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'About Us' %}{% set page_heading = 'More Than a Move. A New Beginning.' %}{% set page_intro = company.tagline %}{% set page_photo = '/static/images/gallery/household.webp' %}{% include 'components/page_head.html' %}
+<section class="shell block editorial">
+  <figure data-reveal><img src="/static/images/common/smartshift-promotion.webp" alt="SmartShift promotional artwork with a branded truck and moving boxes" width="840" height="1050" loading="lazy"></figure>
+  <div>{{ heading('About SmartShift', 'Moving People and Businesses Forward.') }}
+  <p>SmartShift Packers and Movers is a packing, moving and relocation provider based in Vellore, Tamil Nadu. We support individuals, families, professionals and businesses in Katpadi, across Tamil Nadu and across India, subject to route and service availability.</p>
+  <p>From a small parcel or a single room to an entire household or commercial establishment, we help organise each stage of the move, from packing and loading to transport and delivery.</p>
+  <div class="actions">{{ button('Explore Our Services', '/services', 'outline') }}{{ button('Get Free Quote', '/get-quote') }}</div></div>
+</section>
+<section class="area-teaser"><div class="shell block about-values">
+  <div>{{ heading('Our Mission', 'Make Relocation Simpler.', 'Professional packing, careful handling, clear communication and reliable transportation.') }}</div>
+  <div>{{ heading('Our Vision', 'Become a Trusted Moving Partner.', 'Support individuals and businesses with moves across Tamil Nadu and India.') }}</div>
+  <div>{{ heading('Our Commitment', 'Care Through Every Stage.') }}<ul><li>Professional service</li><li>Care for valuable belongings</li><li>Customer satisfaction</li><li>Transparent pricing</li><li>Reliable transportation</li><li>Timely delivery based on the agreed schedule</li></ul></div>
+</div></section>
+{% include 'components/why_choose.html' %}
+<section class="shell block section-split"><div>{{ heading('Contact SmartShift', 'Your Vellore Starting Point.') }}<address>{{ company.address }}</address></div>{{ button(company.phone_display, 'tel:' ~ company.phone, 'outline', 'phone') }}</section>
+{% include 'components/closing.html' %}
+{% endblock %}

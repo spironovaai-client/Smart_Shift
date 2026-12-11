@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'Services' %}{% set page_heading = 'From a Few Boxes to a Full Home, We Move It All!' %}{% set page_intro = 'Discover packing, moving and transportation for individuals and businesses. Contact us to check your route and preferred date.' %}{% set page_photo = '/static/images/gallery/loading.webp' %}{% include 'components/page_head.html' %}
+<section class="shell block">
+  <div class="section-split">{{ heading('Our Services', 'What Are You Moving?', 'Explore each service and request a quote for your requirements. Images show illustrative moving scenes.') }}{{ button('Get Free Quote', '/get-quote', 'outline') }}</div>
+  <div class="service-grid services-page">{% for item in service_topics %}{% include 'components/service_card.html' %}{% endfor %}</div>
+</section>
+{% include 'components/closing.html' %}
+{% endblock %}

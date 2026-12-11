@@ -1,0 +1,6 @@
+<header class="page-head">
+  <div class="shell page-head-inner">
+    <div>{{ crumbs(page_label, parent_label|default('')) }}<h1>{{ page_heading }}</h1>{% if page_intro %}<p>{{ page_intro }}</p>{% endif %}</div>
+    {% if page_photo %}<figure><img src="{{ page_photo }}" alt="{{ page_alt|default('Illustrative SmartShift moving scene') }}" width="508" height="508" fetchpriority="high"></figure>{% endif %}
+  </div>
+</header>

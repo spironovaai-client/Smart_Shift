@@ -1,0 +1,267 @@
+[
+  {
+    "slug": "household-relocation",
+    "title": "Home Shifting",
+    "tagline": "Your Home. Your Memories. Our Care.",
+    "description": "Make your new beginning more comfortable with household packing, careful handling and transportation.",
+    "image": "household",
+    "icon": "home",
+    "cta": "Get Home Shifting Quote",
+    "includes": [
+      "Household furniture and home appliances",
+      "Kitchen items and electronic devices",
+      "Clothes and personal belongings",
+      "Fragile and valuable household items",
+      "Single-room and complete-home relocation",
+      "Packing, loading and transportation"
+    ],
+    "requirements": "Room count, furniture, fragile items and preferred date",
+    "checklist": [
+      "List large appliances and the number of rooms.",
+      "Set aside documents and essentials.",
+      "Measure doorways and stairs for bulky furniture."
+    ],
+    "faq": {
+      "question": "Can I include fragile items and appliances?",
+      "answer": "Share a list of fragile items and large appliances so we can discuss the right packing and handling."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "01"
+  },
+  {
+    "slug": "office-relocation",
+    "title": "Office Relocation",
+    "tagline": "Move Your Business Forward.",
+    "description": "Relocate your workspace with an organised process designed to help minimise disruption to your operations.",
+    "image": "office",
+    "icon": "briefcase",
+    "cta": "Get Office Relocation Quote",
+    "includes": [
+      "Office furniture and workstations",
+      "Computers and electronic equipment",
+      "Documents, files and office accessories",
+      "Commercial equipment",
+      "Office packing and transportation"
+    ],
+    "requirements": "Workstations, equipment inventory and access at both buildings",
+    "checklist": [
+      "Inventory desks and electronic equipment.",
+      "Arrange lift and loading bay access.",
+      "Identify items your team needs first."
+    ],
+    "faq": {
+      "question": "How can I plan around office hours?",
+      "answer": "Share your preferred moving windows and any building access restrictions."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "02"
+  },
+  {
+    "slug": "commercial-moving",
+    "title": "Commercial Moving",
+    "tagline": "Reliable Moving Solutions for Your Business.",
+    "description": "Packing and transportation for shops, retail establishments and other commercial spaces.",
+    "image": "commercial",
+    "icon": "briefcase",
+    "cta": "Request Commercial Moving Quote",
+    "includes": [
+      "Shop relocation",
+      "Commercial furniture and equipment",
+      "Business inventory and retail goods",
+      "Business supplies",
+      "Packing and transportation"
+    ],
+    "requirements": "Inventory counts, equipment dimensions and pickup and delivery access",
+    "checklist": [
+      "Prepare an inventory of stock and equipment.",
+      "Identify fragile or high-priority goods.",
+      "Confirm loading bay access and trading hours."
+    ],
+    "faq": {
+      "question": "Can I move inventory and store fixtures together?",
+      "answer": "Share the inventory, fixtures and route so we can discuss how to plan the move."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "03"
+  },
+  {
+    "slug": "industrial-relocation",
+    "title": "Industrial Relocation",
+    "tagline": "Moving Your Operations Towards New Opportunities.",
+    "description": "Relocation support for industrial goods, equipment and materials, based on their transportation and handling requirements.",
+    "image": "industrial",
+    "icon": "layers",
+    "cta": "Discuss Industrial Relocation",
+    "includes": [
+      "Industrial goods and equipment",
+      "Business and warehouse materials",
+      "Industrial packing requirements",
+      "Commercial transportation"
+    ],
+    "requirements": "Equipment size and weight, site access and any special handling requirements",
+    "checklist": [
+      "Record dimensions and approximate weight.",
+      "Identify lifting points and access restrictions.",
+      "Discuss packing and any specialist handling requirements."
+    ],
+    "faq": {
+      "question": "What equipment details should I share?",
+      "answer": "Start with dimensions, weight, collection and delivery access, and any special lifting or handling needs."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "04"
+  },
+  {
+    "slug": "car-transportation",
+    "title": "Car Transportation",
+    "tagline": "Your Car. Your Destination.",
+    "description": "Plan vehicle pickup and delivery for moves across cities and states, subject to route availability.",
+    "image": "vehicle",
+    "icon": "truck",
+    "cta": "Get Car Transportation Quote",
+    "includes": [
+      "Local and intercity transport enquiries",
+      "Vehicle pickup and delivery planning",
+      "Routes across Tamil Nadu and India",
+      "Requirement-based quotations"
+    ],
+    "requirements": "Car make and model, vehicle condition, pickup, destination and preferred date",
+    "checklist": [
+      "Share the make, model and running condition.",
+      "Confirm pickup and delivery access.",
+      "Ask what documents to prepare."
+    ],
+    "faq": {
+      "question": "Can I transport a car to another state?",
+      "answer": "Share your pickup, destination and vehicle details so we can check your route."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "05"
+  },
+  {
+    "slug": "bike-transportation",
+    "title": "Bike Transportation",
+    "tagline": "Take Your Two-Wheeler Wherever Life Takes You.",
+    "description": "Transport a motorcycle or scooter when relocating for work, education or a personal move.",
+    "image": "bike",
+    "icon": "truck",
+    "cta": "Get Bike Transportation Quote",
+    "includes": [
+      "Motorcycles and scooters",
+      "Two-wheeler accessories",
+      "Intercity and interstate transportation enquiries"
+    ],
+    "requirements": "Two-wheeler make and model, accessories, pickup and delivery locations",
+    "checklist": [
+      "Share the model and size of your two-wheeler.",
+      "List any loose accessories.",
+      "Confirm the route and ask what documents are required."
+    ],
+    "faq": {
+      "question": "Can I send a scooter or motorcycle with accessories?",
+      "answer": "Include any accessories in your enquiry so we can discuss how to prepare them for transport."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "06"
+  },
+  {
+    "slug": "parcel-courier",
+    "title": "Parcel & Courier Services",
+    "tagline": "Small Packages. Important Deliveries.",
+    "description": "Parcel and courier solutions for personal belongings, household items and commercial packages.",
+    "image": "parcel",
+    "icon": "box",
+    "cta": "Send a Parcel Enquiry",
+    "includes": [
+      "Personal packages",
+      "Small household items",
+      "Commercial parcels and business goods",
+      "Small consignments and packed boxes"
+    ],
+    "requirements": "Parcel contents, number of packages, dimensions, weight and destination",
+    "checklist": [
+      "Count and measure your packages.",
+      "Secure loose items and label each box.",
+      "Confirm what can be accepted before sending."
+    ],
+    "faq": {
+      "question": "What details do you need for a parcel enquiry?",
+      "answer": "Share the contents, parcel dimensions and weight, and both locations so we can check availability."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "07"
+  },
+  {
+    "slug": "part-load-transfers",
+    "title": "Part Load Transfers",
+    "tagline": "Don't Need a Full Truck? We've Got a Smarter Solution.",
+    "description": "Move a few items or a small consignment using available shared vehicle space instead of arranging an entire truck.",
+    "image": "part-load",
+    "icon": "layers",
+    "cta": "Get Part Load Quote",
+    "includes": [
+      "A few household items or a single room",
+      "Student relocation",
+      "Commercial goods and office equipment",
+      "Two-wheelers and accessories",
+      "Small furniture and home appliances",
+      "Other small loads"
+    ],
+    "requirements": "Item list, approximate dimensions and weight, destination and date flexibility",
+    "checklist": [
+      "List and measure your largest items.",
+      "Share flexible pickup dates if you have them.",
+      "Ask about available shared space and scheduling for your route."
+    ],
+    "faq": {
+      "question": "Do I need to book an entire truck for a few items?",
+      "answer": "A part load uses shared space, subject to vehicle availability and route. Send your item list for a quotation."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "seo_title": "Part Load Transportation Services in Vellore | SmartShift",
+    "benefits": [
+      "Potentially lower transport costs for smaller loads",
+      "Flexible scheduling depending on the route",
+      "Shared vehicle space",
+      "Transportation enquiries across India"
+    ],
+    "number": "08"
+  },
+  {
+    "slug": "pan-india-relocation",
+    "title": "Pan India Relocation",
+    "tagline": "From Vellore to Your Next Destination Across India.",
+    "description": "Long-distance relocation for households, businesses, vehicles and smaller consignments, subject to route and service availability.",
+    "image": "transport",
+    "icon": "pin",
+    "cta": "Plan Your Pan India Move",
+    "includes": [
+      "Household and office relocation",
+      "Commercial moving",
+      "Car and bike transportation",
+      "Parcel and courier services",
+      "Part load transfers"
+    ],
+    "requirements": "Origin and destination cities, item or vehicle list, preferred dates and access",
+    "checklist": [
+      "Confirm both cities and localities.",
+      "List fragile, bulky or unusually heavy items.",
+      "Discuss pickup and expected delivery windows before booking."
+    ],
+    "faq": {
+      "question": "Can I request an intercity or interstate route?",
+      "answer": "Yes. Send both cities and your preferred date so we can check availability."
+    },
+    "enabled": true,
+    "confirmed": true,
+    "number": "09"
+  }
+]

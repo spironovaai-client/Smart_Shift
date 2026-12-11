@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set page_label = 'Terms and Conditions' %}{% set page_heading = 'Terms and Conditions.' %}{% include 'components/page_head.html' %}
+<article class="shell block prose">
+  {% if not legal_approved %}<p class="draft-note">Draft pending SmartShift’s review.</p>{% endif %}
+  <h2>Enquiries and bookings</h2><p>Submitting moving requirements starts an enquiry. A booking, price and moving date require a separate agreement with SmartShift.</p>
+  <h2>Planning information</h2><p>The moving journey, gallery and checklist help you prepare. The images depict illustrative moving scenes. Check service availability, access requirements and any special handling directly before arranging your move.</p>
+  <h2>External services</h2><p>Links to WhatsApp and Google Maps take you to services operated by their respective providers.</p>
+  <h2>Contact</h2><p>Speak with {{ company.name }} at <a href="tel:{{ company.phone }}">{{ company.phone_display }}</a> or visit {{ company.address }}</p>
+</article>
+{% endblock %}

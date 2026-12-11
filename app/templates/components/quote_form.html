@@ -1,0 +1,51 @@
+{% from 'components/macros.html' import input_field, select_field, field_error, moving_date_field %}
+{% if review_rows %}{% include 'components/enquiry_review.html' %}{% endif %}
+<details class="quote-editor" {% if not review_rows %}open{% endif %} {% if not review_rows %}data-initial-editor{% endif %}>
+<summary>Edit your details</summary>
+<form class="panel wizard" action="/get-quote" method="post" data-wizard data-quote-profiles="{{ quote_profiles|tojson|forceescape }}"{% if static_site %} data-service-types="{{ static_service_types|tojson|forceescape }}"{% endif %} autocomplete="off">
+  {% include 'components/validation.html' %}
+  <ol class="wizard-progress" aria-label="Enquiry steps">
+    <li data-marker><span>1</span> About You</li><li data-marker><span>2</span> Your Route</li><li data-marker><span>3</span> Requirements</li><li data-marker {% if review_rows %}aria-current="step"{% endif %}><span>4</span> Review</li>
+  </ol>
+  <fieldset data-step>
+    <legend tabindex="-1">Personal Details</legend>
+    <div class="form-grid">
+      {{ input_field('Full Name', 'name', form_values, errors, max=80, placeholder='Your full name', autocomplete='name') }}
+      {{ input_field('Mobile Number', 'phone', form_values, errors, type='tel', max=22, placeholder='+91', autocomplete='tel') }}
+    </div>
+  </fieldset>
+  <fieldset data-step>
+    <legend tabindex="-1">Pickup and Destination</legend>
+    <div class="form-grid">
+      {{ input_field('Pickup Location', 'pickup', form_values, errors, placeholder='Current neighbourhood') }}
+      {{ input_field('Delivery Location', 'destination', form_values, errors, placeholder='New neighbourhood') }}
+    </div>
+  </fieldset>
+  <fieldset data-step>
+    <legend tabindex="-1">Moving Requirements</legend>
+    <noscript><p class="form-note">{% if static_site %}Enable JavaScript to prepare your enquiry, or call or chat with SmartShift using the contact links on this page.{% else %}After selecting a service, choose Review Enquiry to see any extra questions.{% endif %}</p></noscript>
+    <div class="form-grid">
+      {{ select_field('Service Required', 'moving_type', moving_types, form_values, errors) }}
+      {{ moving_date_field(form_values, errors, today) }}
+      {% for key, field in quote_fields.items() %}
+      {% set inactive = key not in visible_quote_fields %}
+      {% set label = field.label if field.required else field.label ~ ' (optional)' %}
+      <div class="service-field" data-quote-field="{{ key }}"{% if static_site %} data-quote-label="{{ field.label }}"{% endif %}{% if inactive %} hidden{% endif %}>
+        {% if field.options %}
+          {{ select_field(label, key, field.options, form_values, errors, required=field.required, disabled=inactive) }}
+        {% else %}
+          {{ input_field(label, key, form_values, errors, type=field.kind, required=field.required, max=field.max_length, min_length=1, placeholder=field.placeholder, min=today if field.kind == 'date' else '1' if field.kind == 'number' else '', disabled=inactive) }}
+        {% endif %}
+      </div>
+      {% endfor %}
+      <label for="notes" class="field full"><span>Additional Requirements (optional)</span><textarea id="notes" name="notes" maxlength="500" rows="4" {% if errors.get('notes') %}aria-invalid="true" aria-describedby="notes-error"{% endif %}>{{ form_values.get('notes', '') }}</textarea>{{ field_error('notes', errors) }}</label>
+    </div>
+  </fieldset>
+  <div class="wizard-actions">
+    <button type="button" class="button button--outline" data-prev-step hidden>Previous</button>
+    <button type="button" class="button button--primary" data-next-step hidden>Continue {{ icon('arrow', 17) }}</button>
+    <button type="submit" class="button button--primary" data-review>Review Enquiry {{ icon('arrow', 17) }}</button>
+  </div>
+  <p class="form-note">You’ll review your details before opening WhatsApp. <a href="/privacy-policy">Privacy Policy</a></p>
+</form>
+</details>

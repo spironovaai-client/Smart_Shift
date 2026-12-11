@@ -1,0 +1,2 @@
+{% set reviews = company.testimonials|selectattr('verified')|selectattr('consent')|list %}
+{% if reviews %}<section class="shell block">{{ heading('Customer experiences', 'What Customers Say.') }}<div class="review-grid">{% for review in reviews %}<figure><blockquote>{{ review.text }}</blockquote><figcaption>{{ review.attribution }}</figcaption></figure>{% endfor %}</div></section>{% endif %}
