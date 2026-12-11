@@ -66,20 +66,20 @@ For production, set `SITE_URL` to the exact public HTTPS origin in `.env` or you
 
 ### Workers Static Assets
 
-The supplied `wrangler.jsonc` configures an assets-only Worker. To preview it locally with Node.js and Wrangler:
+The supplied `wrangler.jsonc` configures an assets-only Worker and runs `python3 -m scripts.build_cloudflare` before Wrangler serves or uploads assets. After installing `requirements.txt` into your Python environment, preview it with Node.js and Wrangler:
 
 ```sh
 npx wrangler dev --port 8787
 ```
 
-Open [the Cloudflare preview](http://127.0.0.1:8787/). To deploy from your own Cloudflare account, set `name` in `wrangler.jsonc` to your existing Worker name if applicable, rebuild with your production settings, then run:
+Open [the Cloudflare preview](http://127.0.0.1:8787/). To deploy from your own Cloudflare account, set `name` in `wrangler.jsonc` to your existing Worker name if applicable, set your production build variables, then run:
 
 ```sh
 npx wrangler login
 npx wrangler deploy
 ```
 
-For a Git-connected Workers build, set the build command to `python -m pip install -r requirements.txt && python -m scripts.build_cloudflare`, the deploy command to `npx wrangler deploy`, and configure the build variables in the project settings. [Workers deployment guide](https://developers.cloudflare.com/workers/static-assets/get-started/).
+For a Git-connected Workers build, set the root directory to `/` for this repository, allow the automatic dependency install, leave the dashboard build command empty, and use `npx wrangler deploy` as the deploy command. Wrangler creates `dist` during deployment, including from a fresh checkout. Set production build variables in the Worker’s **Settings → Build**. [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Wrangler custom builds](https://developers.cloudflare.com/workers/wrangler/custom-builds/).
 
 ### Existing Cloudflare Pages project
 
